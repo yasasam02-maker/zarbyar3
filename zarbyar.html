@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>ضرب‌یار</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--y:#FFD400;--bg:#0b0b0b;--c:#171717;--c2:#242424;--tx:#f5f5f5;--m:#9a9a9a;--ok:#2ecc71;--bad:#ff5252;--bl:#38bdf8;--or:#ff9f1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;padding-bottom:76px}
+.hero{background:var(--y);color:#000;text-align:center;border-radius:20px;padding:18px 10px;margin-bottom:14px;line-height:1.35}
+.hero .h1{font-size:30px;font-weight:900}.hero .h2{font-size:42px;font-weight:900;border-block:4px solid #000;margin:6px 30px;padding:2px 0}.hero .h3{font-size:24px;font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:#000;border-bottom:3px solid var(--y);display:flex;align-items:center;justify-content:space-between;padding:8px 14px}
+.logo{font-weight:900;font-size:20px;color:var(--y)}
+main{max-width:900px;margin:auto;padding:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid var(--y);display:flex;z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--m);padding:8px 2px;font:inherit;font-size:11px;position:relative}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--y)}
+.bd{position:absolute;top:2px;right:50%;margin-right:-22px;background:var(--bad);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+.card{background:var(--c);border:1px solid #2c2c2c;border-radius:16px;padding:14px;margin-bottom:12px}
+.card.y{border-color:var(--y)}
+h2,h3{margin:0 0 10px;color:var(--y)}
+.btn{background:var(--c2);color:var(--tx);border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn.y{background:var(--y);color:#000}.btn.g{background:var(--ok);color:#000}.btn.r{background:var(--bad);color:#fff}.btn.sm{padding:6px 11px;font-size:13px}
+.btn.w{width:100%}
+input,select,textarea{width:100%;background:#0f0f0f;color:var(--tx);border:2px solid #333;border-radius:12px;padding:11px;font:inherit;margin:5px 0}
+input:focus{outline:0;border-color:var(--y)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.chip{padding:8px 14px;border-radius:20px;background:var(--c2);border:2px solid transparent;font-weight:700;cursor:pointer;user-select:none}
+.chip.on{background:var(--y);color:#000}
+.av{border-radius:50%;background:var(--y);color:#000;display:inline-flex;align-items:center;justify-content:center;font-weight:900;object-fit:cover;flex:none;position:relative}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;background:#555;margin-inline:4px}.dot.on{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.m{color:var(--m);font-size:13px}
+.tag{font-size:12px;padding:2px 9px;border-radius:10px;background:#333}.tag.ok{background:var(--ok);color:#000}.tag.or{background:var(--or);color:#000}.tag.bl{background:var(--bl);color:#000}
+.bar{height:12px;background:#333;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--y);width:0}
+.q{direction:ltr;text-align:center;font-size:56px;font-weight:900;color:var(--y);margin:10px 0}
+.vq{direction:ltr;width:170px;margin:10px auto;font-size:72px;font-weight:900;color:var(--y);text-align:right;line-height:1.1}
+.vq .x{float:left;color:var(--or)}
+.vq hr{border:0;border-top:6px solid var(--y);margin:6px 0 0}
+.ans{direction:ltr;text-align:center;font-size:44px;font-weight:900;background:#000;border:3px solid var(--y);border-radius:16px;min-height:72px;line-height:72px}
+.ans.ok{border-color:var(--ok);color:var(--ok)}.ans.bad{border-color:var(--bad);color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;direction:ltr}
+.pad button{font:inherit;font-size:26px;font-weight:900;padding:14px;border:0;border-radius:14px;background:var(--c2);color:var(--tx)}
+.pad button.k{background:var(--y);color:#000}.pad button.d{background:var(--bad)}
+.tb{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;direction:ltr}
+.tb button{aspect-ratio:1;border:0;border-radius:8px;font:inherit;font-weight:700;font-size:13px;color:#000}
+.msgs{height:55vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:6px}
+.msg{max-width:78%;padding:8px 12px;border-radius:14px;background:var(--c2);align-self:flex-start;word-break:break-word}
+.msg.me{background:var(--y);color:#000;align-self:flex-end}
+.msg small{display:block;font-size:10px;opacity:.6}
+.ov{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:center;justify-content:center;padding:14px}
+.mb{background:var(--c);border:2px solid var(--y);border-radius:18px;padding:16px;max-width:460px;width:100%;max-height:88vh;overflow:auto}
+#toast{position:fixed;top:70px;left:0;right:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#toast div{background:var(--y);color:#000;padding:10px 18px;border-radius:14px;font-weight:700;box-shadow:0 4px 18px #000a}
+.dots div{letter-spacing:4px;color:var(--y);font-size:18px;direction:ltr}
+.auth{max-width:420px;margin:30px auto;padding:14px}
+.big{font-size:60px;text-align:center}
+</style></head><body>
+<div id="app"></div><div id="modal"></div><div id="toast"></div>
+<script>
+/* ===== تنظیمات =====
+ برای آنلاین واقعی: در Firebase یک Realtime Database بسازید، rules را روی {".read":true,".write":true} بگذارید
+ و config را اینجا قرار دهید. تا وقتی null است برنامه فقط روی همین دستگاه (حالت آزمایشی) کار می‌کند. */
+const FIREBASE_CONFIG=null; // {apiKey:"...",authDomain:"...",databaseURL:"https://XXXX-default-rtdb.firebaseio.com",projectId:"...",appId:"..."}
+const TEACHER_CODE='1234';
+let CFG=FIREBASE_CONFIG;try{CFG=CFG||JSON.parse(localStorage.getItem('mul_fb')||'null')}catch(e){}
+
+const $=s=>document.querySelector(s),arr=o=>Array.isArray(o)?o:Object.values(o||{});
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rnd=n=>Math.floor(Math.random()*n),clone=v=>v==null?null:JSON.parse(JSON.stringify(v));
+let DB,OFF=0;const now=()=>Date.now()+OFF;
+const ld=u=>new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)});
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mul|'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of'mul|'+s)h=(h*33)^c.charCodeAt(0);return'x'+(h>>>0).toString(16)}}
+const rkey=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+async function initDB(){
+ if(CFG){
+  await ld('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+  await ld('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
+  firebase.initializeApp(CFG);const d=firebase.database();
+  d.ref('.info/serverTimeOffset').on('value',s=>OFF=s.val()||0);
+  DB={fb:1,get:p=>d.ref(p).get().then(s=>s.val()),set:(p,v)=>d.ref(p).set(v),upd:(p,o)=>d.ref(p).update(o),
+   push:(p,v)=>{const r=d.ref(p).push();r.set(v);return r.key},rm:p=>d.ref(p).remove(),
+   on:(p,cb)=>{const r=d.ref(p);const f=r.on('value',s=>cb(s.val()));return()=>r.off('value',f)},disc:(p,v)=>d.ref(p).onDisconnect().set(v)};
+ }else{
+  const L={d:JSON.parse(localStorage.getItem('mul_db')||'{}'),ls:new Set()};
+  const ks=p=>p.split('/').filter(Boolean),gi=p=>ks(p).reduce((o,k)=>o==null?null:o[k],L.d)??null;
+  const si=(p,v)=>{const k=ks(p);let o=L.d;for(let i=0;i<k.length-1;i++){if(typeof o[k[i]]!=='object'||o[k[i]]===null)o[k[i]]={};o=o[k[i]]}
+   if(v==null)delete o[k.at(-1)];else o[k.at(-1)]=clone(v)};
+  const nt=()=>{localStorage.setItem('mul_db',JSON.stringify(L.d));L.ls.forEach(l=>l.cb(clone(gi(l.p))))};
+  addEventListener('storage',e=>{if(e.key==='mul_db'){L.d=JSON.parse(e.newValue||'{}');L.ls.forEach(l=>l.cb(clone(gi(l.p))))}});
+  DB={get:async p=>clone(gi(p)),set:async(p,v)=>{si(p,v);nt()},upd:async(p,o)=>{for(const k in o)si(p+'/'+k,o[k]);nt()},
+   push:(p,v)=>{const k=rkey();si(p+'/'+k,v);nt();return k},rm:async p=>{si(p,null);nt()},
+   on:(p,cb)=>{const l={p,cb};L.ls.add(l);setTimeout(()=>cb(clone(gi(p))),0);return()=>L.ls.delete(l)},disc:()=>{}};
+ }
+}
+
+/* ===== حالت برنامه ===== */
+const S={me:null,users:{},exams:{},chats:{},reads:{},v:'home',p:{},un:[],tab:'in',role:'s',photo:'',cw:null,b:null,cur:{}};
+const U=id=>S.users[id]||{},ME=()=>U(S.me),T=()=>ME().role==='t';
+const onl=u=>u&&u.seen>0&&now()-u.seen<25000;
+const ago=u=>{if(!u||!u.seen)return'آفلاین';const m=Math.round((now()-u.seen)/60000);return m<1?'چند لحظه پیش':m<60?fa(m)+' دقیقه پیش':m<1440?fa(Math.round(m/60))+' ساعت پیش':fa(Math.round(m/1440))+' روز پیش'};
+const st=u=>onl(u)?'<span class="tag ok">● آنلاین</span>':'<span class="tag">آفلاین · '+ago(u)+'</span>';
+const dot=u=>'<span class="dot '+(onl(u)?'on':'')+'"></span>';
+const nm=u=>esc((u.name||'')+' '+(u.fam||''));
+const av=(u,z=44)=>u.photo?`<img class="av" style="width:${z}px;height:${z}px" src="${u.photo}">`:`<span class="av" style="width:${z}px;height:${z}px;font-size:${z/2.3}px">${esc((u.name||'?')[0])}</span>`;
+function toast(m){const d=document.createElement('div');d.textContent=m;$('#toast').appendChild(d);setTimeout(()=>d.remove(),3200)}
+function beep(f=660,d=.12){try{const a=new(window.AudioContext||webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();o.stop(a.currentTime+d)}catch(e){}}
+const modal=h=>{$('#modal').innerHTML=`<div class="ov" onclick="if(event.target==this)closeM()"><div class="mb">${h}</div></div>`};
+const closeM=()=>$('#modal').innerHTML='';
+function pick(cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=160,s=Math.min(im.width,im.height);c.width=c.height=z;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,z,z);cb(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)};i.click()}
+
+/* ===== ورود و ثبت‌نام ===== */
+function authView(){
+ $('#app').innerHTML=`<div class="auth"><div class="big">✖️</div><h2 style="text-align:center;font-size:30px">ضرب‌یار</h2><p class="m" style="text-align:center">کلاس آنلاین ضرب · پایه سوم</p>
+ <div class="row" style="justify-content:center;margin:10px 0"><span class="chip ${S.tab=='in'?'on':''}" onclick="S.tab='in';authView()">ورود</span><span class="chip ${S.tab=='up'?'on':''}" onclick="S.tab='up';authView()">ثبت‌نام</span></div>
+ <div class="card">${S.tab=='up'?`<div class="row" style="justify-content:center"><span class="chip ${S.role=='s'?'on':''}" onclick="S.role='s';authView()">🎒 دانش‌آموز</span><span class="chip ${S.role=='t'?'on':''}" onclick="S.role='t';authView()">👩‍🏫 معلم</span></div>
+ <input id="n" placeholder="نام"><input id="fa" placeholder="نام خانوادگی">
+ <div class="row"><span id="pv">${S.photo?`<img class="av" style="width:56px;height:56px" src="${S.photo}">`:'📷'}</span><button class="btn sm" onclick="pick(d=>{S.photo=d;$('#pv').innerHTML='<img class=av style=width:56px;height:56px src='+d+'>'})">انتخاب تصویر</button></div>
+ ${S.role=='t'?'<input id="c" placeholder="کد معلم">':''}`:''}
+ <input id="u" placeholder="نام کاربری (انگلیسی)" dir="ltr"><input id="p" type="password" placeholder="رمز عبور" dir="ltr">
+ <button class="btn y w" onclick="${S.tab=='in'?'login()':'reg()'}">${S.tab=='in'?'ورود':'ساخت حساب'}</button></div>
+ <p class="m" style="text-align:center">${DB.fb?'🟢 به سرور آنلاین (Firebase) وصل است':'⚠️ حالت آزمایشی (فقط همین دستگاه)'}</p>
+ <button class="btn w" onclick="cfgModal()">⚙️ تنظیمات آنلاین (Firebase)</button></div>`}
+function cfgModal(){modal(`<h3>⚙️ اتصال به Firebase</h3><p class="m">در کنسول Firebase بخش Project settings ← Your apps ← Web، کد firebaseConfig را کپی و اینجا بچسبانید. (Realtime Database هم باید ساخته شده باشد.)</p>
+ <textarea id="cf" rows="9" dir="ltr" placeholder='const firebaseConfig = {;   apiKey: "AIzaSyAMwkFTBmbvgQw83nSgsg8Pl120bf-wl_c",
+  authDomain: "zarbyar-c6b70.firebaseapp.com",
+  projectId: "zarbyar-c6b70",
+  storageBucket: "zarbyar-c6b70.firebasestorage.app",
+  messagingSenderId: "1080335396475",
+  appId: "1:1080335396475:web:3aab2b500dc6b8bc9dbcde",
+  measurementId: "G-RFHJG4L54V
+  projectId: "zarbyar-c6b70",
+  storageBucket: "zarbyar-c6b70.firebasestorage.app",
+  messagingSenderId: "1080335396475",
+  appId: "1:1080335396475:web:3aab2b500dc6b8bc9dbcde",
+  measurementId: "G-RFHJG4L54V};'></textarea>
+ <div class="row"><button class="btn y sp" onclick="saveCfg()">ذخیره و اتصال</button>${CFG?'<button class="btn r" onclick="localStorage.removeItem(\'mul_fb\');location.reload()">حذف</button>':''}<button class="btn" onclick="closeM()">بستن</button></div>`)}
+function saveCfg(){const t=$('#cf').value,o={};let m,r=/(\w+)\s*:\s*["']([^"']*)["']/g;while(m=r.exec(t))o[m[1]]=m[2];
+ if(!o.apiKey||!o.projectId)return toast('کد کانفیگ معتبر نیست');
+ if(!o.databaseURL)o.databaseURL='https://'+o.projectId+'-default-rtdb.firebaseio.com';
+ localStorage.setItem('mul_fb',JSON.stringify(o));location.reload()}
+const uid=()=>$('#u').value.trim().toLowerCase().replace(/[.#$\[\]\/\s]/g,'');
+async function reg(){const f=i=>$('#'+i).value.trim(),id=uid();
+ if(!id||!f('n')||!f('p'))return toast('همه فیلدها را پر کنید');
+ if(S.role=='t'&&f('c')!==TEACHER_CODE)return toast('کد معلم اشتباه است');
+ if(await DB.get('users/'+id))return toast('این نام کاربری قبلاً گرفته شده');
+ await DB.set('users/'+id,{id,name:f('n'),fam:f('fa'),role:S.role,pass:await hash(f('p')),photo:S.photo||'',seen:0,xp:0});start(id)}
+async function login(){const id=uid(),u=await DB.get('users/'+id);
+ if(!u||u.pass!==await hash($('#p').value))return toast('نام کاربری یا رمز اشتباه است');start(id)}
+function logout(){DB.set('users/'+S.me+'/seen',0);localStorage.removeItem('mul_me');S.un.forEach(f=>f());location.reload()}
+
+/* ===== شروع و اشتراک‌ها ===== */
+let tmr;const live=()=>{clearTimeout(tmr);tmr=setTimeout(refresh,250)};
+function start(id){
+ localStorage.setItem('mul_me',id);S.me=id;S.v='home';let first={};
+ S.un.push(DB.on('users',v=>{S.users=v||{};if(!first.u){first.u=1;shell()}live()}));
+ S.un.push(DB.on('exams',v=>{const o=S.exams;S.exams=v||{};
+  if(first.e&&!T())for(const k in S.exams){const e=S.exams[k];if(e.s===S.me&&!o[k]){toast('📝 آزمون جدید از معلم!');beep(880,.25)}}first.e=1;live()}));
+ S.un.push(DB.on('chats',v=>{S.chats=v||{};let mx=0,nw=0;
+  for(const pk in S.chats)for(const m of arr(S.chats[pk])){mx=Math.max(mx,m.ts);if(S.cur.cur!==undefined&&m.ts>S.cur.cur&&m.f!==S.me&&!(S.v==='chat'&&S.cw===m.f)){nw=m}}
+  if(S.cur.cur!==undefined&&nw){toast('💬 پیام جدید از '+(U(nw.f).name||''));beep()}S.cur.cur=mx;live()}));
+ S.un.push(DB.on('reads/'+id,v=>{S.reads=v||{};live()}));
+ const beat=()=>DB.set('users/'+id+'/seen',now());beat();setInterval(beat,8000);setInterval(live,10000);
+ DB.disc('users/'+id+'/seen',0);addEventListener('beforeunload',()=>{DB.set('users/'+id+'/seen',0)});
+}
+function shell(){
+ const t=T();const items=t?[['home','👥','کلاس'],['new','➕','آزمون جدید'],['exams','📋','آزمون‌ها'],['chat','💬','پیام'],['profile','👤','من']]:[['home','🏠','خانه'],['practice','🎯','تمرین'],['table','🔢','جدول'],['chat','💬','پیام'],['profile','👤','من']];
+ S.items=items;
+ $('#app').innerHTML=`<div class="top"><div class="logo">✖️ ضرب‌یار</div><div class="row">${DB.fb?'':'<span class="tag or">آزمایشی</span>'}<span class="m" id="who"></span></div></div><main id="main"></main><nav id="nav"></nav>`;
+ draw()}
+const unread=pk=>arr(S.chats[pk]).filter(m=>m.f!==S.me&&m.ts>(S.reads[pk]||0)).length;
+const pk=o=>[S.me,o].sort().join('~');
+const totalUn=()=>Object.keys(S.chats).filter(k=>k.split('~').includes(S.me)).reduce((a,k)=>a+unread(k),0);
+function updNav(){if(!$('#nav'))return;const n=totalUn();$('#nav').innerHTML=S.items.map(([v,i,l])=>`<button class="${S.v==v?'on':''}" onclick="go('${v}')"><b>${i}</b>${l}${v=='chat'&&n?`<span class="bd">${fa(n)}</span>`:''}</button>`).join('');
+ $('#who').innerHTML=nm(ME())+' '+av(ME(),32)}
+function go(v,p){clearInterval(S.qt);S.v=v;S.p=p||{};if(v==='chat')S.cw=(p&&p.w)||null;if(v==='new'&&!S.b)S.b={tables:[2,3,4,5],count:10,sec:10,custom:[],sel:[],title:''};draw()}
+function refresh(){if(!S.me||!$('#main'))return;if(!ME().id&&S.users&&Object.keys(S.users).length&&!S.users[S.me])return;
+ updNav();if(['home','exams','student','profile'].includes(S.v))draw();else if(S.v==='chat')chatLive()}
+function draw(){const y=scrollY,V={home:T()?tHome:sHome,new:builder,exams:tExams,student:studentView,practice:practice,table:table,chat:chat,profile:profile};
+ $('#main').innerHTML=(V[S.v]||sHome)();updNav();scrollTo(0,y);if(S.v==='chat')chatLive()}
+
+/* ===== آمار ===== */
+const myExams=id=>Object.values(S.exams).filter(e=>e.s===id).sort((a,b)=>b.ts-a.ts);
+const pct=e=>Math.round(100*e.score/arr(e.q).length);
+const avg=id=>{const d=myExams(id).filter(e=>e.st==='d');return d.length?Math.round(d.reduce((a,e)=>a+pct(e),0)/d.length):null};
+const lvl=u=>Math.floor((u.xp||0)/100)+1;
+const stCh=e=>e.st==='d'?`<span class="tag ok">${fa(pct(e))}٪ · ${fa(e.score)}/${fa(arr(e.q).length)}</span>`:e.st==='a'?`<span class="tag or">در حال پاسخ ${fa(Object.keys(e.ans||{}).length)}/${fa(arr(e.q).length)}</span>`:'<span class="tag bl">منتظر شروع</span>';
+
+const hero=()=>`<div class="hero"><div class="h1">دبستان سنجانی بمانی</div><div class="h2">پایه سوم</div><div class="h3">سال تحصیلی ۱۴۰۵-۱۴۰۶</div></div>`;
+/* ===== صفحه معلم ===== */
+function tHome(){const ss=Object.values(S.users).filter(u=>u.role==='s'),o=ss.filter(onl).length;
+ return`${hero()}<h2>سلام ${esc(ME().name)} 👋</h2><div class="card y row"><div class="sp"><b>${fa(ss.length)}</b> دانش‌آموز ثبت‌نام‌شده</div><div><span class="dot on"></span><b>${fa(o)}</b> آنلاین</div></div>
+ <div class="grid">${ss.sort((a,b)=>onl(b)-onl(a)).map(u=>{const a=avg(u.id);return`<div class="card"><div class="row" onclick="go('student',{id:'${u.id}'})">${av(u,52)}<div class="sp"><b>${nm(u)}</b><div>${st(u)}</div></div></div>
+ <div class="m" style="margin:8px 0">آزمون‌ها: ${fa(myExams(u.id).length)} · میانگین: ${a==null?'—':fa(a)+'٪'} · سطح ${fa(lvl(u))}</div>
+ <div class="row"><button class="btn y sm" onclick="S.b=S.b||{tables:[2,3,4,5],count:10,sec:10,custom:[],sel:[],title:''};S.b.sel=['${u.id}'];go('new')">📝 آزمون بگیر</button><button class="btn sm" onclick="go('chat',{w:'${u.id}'})">💬 پیام</button></div></div>`}).join('')||'<p class="m">هنوز دانش‌آموزی ثبت‌نام نکرده است.</p>'}</div>`}
+function studentView(){const u=U(S.p.id);return`<button class="btn sm" onclick="go('home')">→ بازگشت</button><div class="card y" style="margin-top:10px"><div class="row">${av(u,72)}<div class="sp"><h3 style="margin:0">${nm(u)}</h3>${st(u)}<div class="m">سطح ${fa(lvl(u))} · ${fa(u.xp||0)} امتیاز</div></div></div></div>
+ <div class="row" style="margin-bottom:10px"><button class="btn y" onclick="S.b=S.b||{tables:[2,3,4,5],count:10,sec:10,custom:[],sel:[],title:''};S.b.sel=['${u.id}'];go('new')">📝 آزمون</button><button class="btn" onclick="go('chat',{w:'${u.id}'})">💬 پیام</button></div>${examList(myExams(u.id))}`}
+function examList(l){return l.map(e=>`<div class="card" onclick="detail('${e.id}')"><div class="row"><b class="sp">${esc(e.title)}</b>${stCh(e)}</div><div class="m">${T()?nm(U(e.s))+' · ':''}${fa(arr(e.q).length)} سوال · ${fa(e.sec)} ثانیه برای هر سوال</div></div>`).join('')||'<p class="m">آزمونی وجود ندارد.</p>'}
+function tExams(){return`<h2>همه آزمون‌ها</h2>${examList(Object.values(S.exams).filter(e=>e.t===S.me).sort((a,b)=>b.ts-a.ts))}`}
+function detail(id){const e=S.exams[id];if(!e)return;const a=e.ans||{};
+ modal(`<h3>${esc(e.title)}</h3><div class="m">${nm(U(e.s))} · ${stCh(e)}</div><div style="margin:10px 0">${arr(e.q).map((q,i)=>{const r=a[i];return`<div class="row" style="padding:6px 0;border-bottom:1px solid #333"><span dir="ltr" class="sp">${fa(q[0])} × ${fa(q[1])} = ${fa(q[0]*q[1])}</span>${r?`<span>${r.g==null?'—':fa(r.g)}</span><span>${r.ok?'✅':'❌'}</span>`:'<span class="m">—</span>'}</div>`}).join('')}</div>
+ <div class="row">${T()?`<button class="btn r sm" onclick="if(confirm('حذف شود؟')){DB.rm('exams/${id}');closeM()}">🗑 حذف</button>`:''}<span class="sp"></span><button class="btn y" onclick="closeM()">بستن</button></div>`)}
+
+/* ===== طراحی آزمون ===== */
+function builder(){const b=S.b,ss=Object.values(S.users).filter(u=>u.role==='s');
+ const opts=[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${fa(n)}</option>`).join('');
+ return`<h2>طراحی آزمون ضرب</h2><div class="card"><input placeholder="عنوان آزمون (مثلاً جدول ۷)" value="${esc(b.title)}" oninput="S.b.title=this.value">
+ <p class="m">جدول‌های مورد نظر:</p><div class="row">${[1,2,3,4,5,6,7,8,9].map(n=>`<span class="chip ${b.tables.includes(n)?'on':''}" onclick="tg(${n})">${fa(n)}</span>`).join('')}</div>
+ <div class="row" style="margin-top:12px"><div class="sp"><span class="m">تعداد سوال تصادفی</span><input type="number" min="0" max="50" value="${b.count}" oninput="S.b.count=+this.value"></div><div class="sp"><span class="m">مهلت هر سوال (ثانیه)</span><input type="number" min="3" max="60" value="${b.sec}" oninput="S.b.sec=+this.value"></div></div>
+ <p class="m">سوال دلخواه:</p><div class="row"><select id="ca" style="width:80px">${opts}</select>×<select id="cb" style="width:80px">${opts}</select><button class="btn sm" onclick="S.b.custom.push([+$('#ca').value,+$('#cb').value]);draw()">+ افزودن</button></div>
+ <div class="row" style="margin-top:6px">${b.custom.map((q,i)=>`<span class="chip on" dir="ltr" onclick="S.b.custom.splice(${i},1);draw()">${fa(q[0])}×${fa(q[1])} ✕</span>`).join('')}</div></div>
+ <div class="card"><h3>ارسال برای</h3><div class="row" style="margin-bottom:8px"><button class="btn sm" onclick="S.b.sel=${JSON.stringify(ss.filter(onl).map(u=>u.id)).replace(/"/g,"'")};draw()">فقط آنلاین‌ها</button><button class="btn sm" onclick="S.b.sel=${JSON.stringify(ss.map(u=>u.id)).replace(/"/g,"'")};draw()">همه</button></div>
+ ${ss.map(u=>`<div class="row" style="padding:6px 0" onclick="ts('${u.id}')"><span class="chip ${b.sel.includes(u.id)?'on':''}">${b.sel.includes(u.id)?'✓':'+'}</span>${av(u,36)}<span class="sp">${nm(u)}</span>${st(u)}</div>`).join('')||'<p class="m">دانش‌آموزی نیست</p>'}</div>
+ <button class="btn y w" onclick="sendExam()">🚀 ارسال آزمون آنلاین</button>`}
+function tg(n){const t=S.b.tables;t.includes(n)?t.splice(t.indexOf(n),1):t.push(n);draw()}
+function ts(id){const s=S.b.sel;s.includes(id)?s.splice(s.indexOf(id),1):s.push(id);draw()}
+function genQ(b){const pool=[];b.tables.forEach(a=>{for(let j=1;j<=9;j++)pool.push([a,j])});let q=[];
+ if(pool.length){while(q.length<b.count){const p=pool.slice().sort(()=>Math.random()-.5);q=q.concat(p)}q=q.slice(0,b.count)}
+ return q.concat(b.custom).map(x=>rnd(2)?x:[x[1],x[0]]).sort(()=>Math.random()-.5)}
+function sendExam(){const b=S.b;if(!b.sel.length)return toast('دانش‌آموزی انتخاب نکرده‌اید');
+ if(!b.tables.length&&!b.custom.length)return toast('جدول یا سوال دلخواه انتخاب کنید');
+ if(b.tables.length&&b.count<1&&!b.custom.length)return toast('تعداد سوال را مشخص کنید');
+ b.sel.forEach(s=>{const id='e'+rkey();const q=genQ(b);DB.set('exams/'+id,{id,t:S.me,s,title:b.title||'آزمون ضرب',q,sec:Math.max(3,b.sec||10),st:'p',ts:now()})});
+ toast('✅ آزمون برای '+fa(b.sel.length)+' نفر ارسال شد');S.b=null;go('exams')}
+
+/* ===== صفحه دانش‌آموز ===== */
+function sHome(){const u=ME(),ex=myExams(S.me),pend=ex.filter(e=>e.st!=='d'),ts=Object.values(S.users).filter(x=>x.role==='t'),
+ top=Object.values(S.users).filter(x=>x.role==='s').sort((a,b)=>(b.xp||0)-(a.xp||0)).slice(0,5);
+ return`${hero()}<h2>سلام ${esc(u.name)} 👋</h2><div class="card y"><div class="row"><span style="font-size:34px">⭐</span><div class="sp"><b>سطح ${fa(lvl(u))}</b><div class="bar"><i style="width:${(u.xp||0)%100}%"></i></div></div><b>${fa(u.xp||0)}</b></div>
+ <div class="m" style="margin-top:6px">${ts.map(t=>dot(t)+esc(t.name)+' '+(onl(t)?'آنلاین است':'آفلاین')).join(' · ')}</div></div>
+ <h3>📝 آزمون‌های منتظر</h3>${pend.map(e=>`<div class="card"><div class="row"><b class="sp">${esc(e.title)}</b>${stCh(e)}</div><div class="m">${fa(arr(e.q).length)} سوال · ${fa(e.sec)} ثانیه برای هر سوال</div><button class="btn y w" style="margin-top:8px" onclick="startQ('${e.id}')">${e.st==='a'?'ادامه آزمون ▶':'شروع آزمون ▶'}</button></div>`).join('')||'<p class="m">فعلاً آزمونی نداری 🎉 برو تمرین کن!</p>'}
+ <div class="row" style="margin:8px 0"><button class="btn y sp" onclick="go('practice')">🎯 تمرین آزاد</button><button class="btn sp" onclick="go('table')">🔢 جدول ضرب</button></div>
+ <h3>🏆 برترین‌ها</h3><div class="card">${top.map((x,i)=>`<div class="row" style="padding:5px 0"><b>${fa(i+1)}</b>${av(x,34)}<span class="sp">${nm(x)}</span>${dot(x)}<b>${fa(x.xp||0)}</b></div>`).join('')}</div>`}
+
+/* ===== آزمون ===== */
+function startQ(id){const e=S.exams[id];if(!e)return;DB.upd('exams/'+id,{st:'a'});S.qz={id,e:clone(e),i:Object.keys(e.ans||{}).length,ok:0,res:clone(e.ans)||{}};S.qz.ok=Object.values(S.qz.res).filter(r=>r.ok).length;S.v='quiz';showQ()}
+function showQ(){const z=S.qz,q=arr(z.e.q);if(z.i>=q.length)return fin();z.v='';z.lock=0;z.t0=Date.now();const[a,b]=q[z.i];
+ $('#main').innerHTML=`<div class="row"><b class="sp">${esc(z.e.title)}</b><span class="m">${fa(z.i+1)} از ${fa(q.length)}</span></div><div class="bar" style="margin:8px 0"><i style="width:${100*z.i/q.length}%;background:var(--bl)"></i></div>
+ <div class="bar"><i id="tb" style="width:100%"></i></div>${vq(a,b)}<div class="ans" id="ans">&nbsp;</div>${pad()}`;
+ clearInterval(S.qt);S.qt=setInterval(()=>{const l=1-(Date.now()-z.t0)/(z.e.sec*1000),t=$('#tb');if(t){t.style.width=Math.max(0,l*100)+'%';t.style.background=l<.3?'var(--bad)':'var(--y)'}if(l<=0)subQ()},100)}
+const vq=(a,b)=>`<div class="vq"><div>${fa(a)}</div><div><span class="x">×</span>${fa(b)}</div><hr></div>`;
+const pad=()=>`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button onclick="kp('${n}')">${fa(n)}</button>`).join('')}<button class="d" onclick="kp('b')">⌫</button><button onclick="kp('0')">${fa(0)}</button><button class="k" onclick="kp('ok')">✓</button></div>`;
+function kp(k){const z=S.v==='quiz'?S.qz:S.pr;if(!z||z.lock)return;if(k==='ok')return S.v==='quiz'?subQ():subP();
+ if(k==='b')z.v=z.v.slice(0,-1);else if(z.v.length<3)z.v+=k;$('#ans').innerHTML=z.v===''?'&nbsp;':fa(z.v)}
+addEventListener('keydown',e=>{if(S.v!=='quiz'&&S.v!=='practice')return;if(/^\d$/.test(e.key))kp(e.key);else if(e.key==='Backspace')kp('b');else if(e.key==='Enter')kp('ok')});
+function subQ(){const z=S.qz;if(z.lock)return;z.lock=1;clearInterval(S.qt);const[a,b]=arr(z.e.q)[z.i],g=z.v===''?null:+z.v,ok=g===a*b,r={g,ok,ms:Date.now()-z.t0};
+ z.res[z.i]=r;DB.set(`exams/${z.id}/ans/${z.i}`,r);if(ok)z.ok++;const A=$('#ans');A.className='ans '+(ok?'ok':'bad');if(!ok)A.innerHTML=fa(a*b)+' ✗';beep(ok?880:200,.2);
+ setTimeout(()=>{z.i++;showQ()},ok?600:1400)}
+function fin(){const z=S.qz,n=arr(z.e.q).length,p=Math.round(100*z.ok/n),u=ME();
+ DB.upd('exams/'+z.id,{st:'d',score:z.ok,fin:now()});DB.upd('users/'+S.me,{xp:(u.xp||0)+z.ok*10});beep(988,.4);
+ $('#main').innerHTML=`<div class="card y" style="text-align:center"><div class="big">${p>=90?'🏆':p>=60?'⭐':'💪'}</div><h2>${p>=90?'عالی بود!':p>=60?'آفرین!':'تمرین کن، می‌تونی!'}</h2><div class="q" style="direction:rtl">${fa(z.ok)} از ${fa(n)}</div><p class="m">+${fa(z.ok*10)} امتیاز</p></div>
+ ${arr(z.e.q).map((q,i)=>z.res[i]&&!z.res[i].ok?`<div class="card row"><span dir="ltr" class="sp">${fa(q[0])} × ${fa(q[1])} = ${fa(q[0]*q[1])}</span><span class="tag">جواب تو: ${z.res[i].g==null?'—':fa(z.res[i].g)}</span></div>`:'').join('')}
+ <button class="btn y w" onclick="go('home')">بازگشت</button>`;S.v='result'}
+
+/* ===== تمرین آزاد ===== */
+const hint=(a,b)=>`<div class="dots">${Array(a).fill('<div>'+'● '.repeat(b)+'</div>').join('')}</div><p dir="ltr" style="text-align:center">${Array(a).fill(fa(b)).join(' + ')} = ${fa(a*b)}</p>`;
+function practice(){const p=S.pr;if(!p||!p.on){const t=(p&&p.t)||[2,3,4,5,6,7,8,9];
+ return`<h2>🎯 تمرین آزاد</h2><div class="card"><p class="m">کدام جدول‌ها را تمرین کنیم؟</p><div class="row">${[1,2,3,4,5,6,7,8,9].map(n=>`<span class="chip ${t.includes(n)?'on':''}" onclick="S.pr={t:(${JSON.stringify(t)}.includes(${n})?${JSON.stringify(t)}.filter(x=>x!=${n}):${JSON.stringify(t)}.concat(${n}))};draw()">${fa(n)}</span>`).join('')}</div>
+ <button class="btn y w" style="margin-top:14px" onclick="if(!(${t.length}))return toast('یک جدول انتخاب کن');S.pr={t:${JSON.stringify(t)},on:1,streak:0,best:0,lock:0,v:''};nextP()">شروع ▶</button></div><p class="m">اگر اشتباه کنی، راهنمای تصویری نشان داده می‌شود 😉</p>`}
+ return''}
+function nextP(){const p=S.pr;p.lock=0;p.v='';p.q=[p.t[rnd(p.t.length)],1+rnd(9)];if(rnd(2))p.q.reverse();S.v='practice';
+ $('#main').innerHTML=`<div class="row"><button class="btn sm" onclick="S.pr={t:S.pr.t};clearInterval(S.qt);draw()">← خروج</button><span class="sp"></span><span class="tag or">🔥 ${fa(p.streak)}</span><span class="tag">رکورد ${fa(p.best)}</span></div>${vq(p.q[0],p.q[1])}<div class="ans" id="ans">&nbsp;</div><div id="hn"></div>${pad()}`}
+function subP(){const p=S.pr;if(p.v==='')return;p.lock=1;const[a,b]=p.q,ok=+p.v===a*b,A=$('#ans');A.className='ans '+(ok?'ok':'bad');beep(ok?880:200,.2);
+ if(ok){p.streak++;p.best=Math.max(p.best,p.streak);DB.upd('users/'+S.me,{xp:(ME().xp||0)+5});setTimeout(nextP,600)}
+ else{p.streak=0;A.innerHTML=fa(a*b)+' ✗';$('#hn').innerHTML=hint(a,b)+'<button class="btn y w" onclick="nextP()">بعدی ▶</button>'}}
+
+/* ===== جدول ضرب ===== */
+function table(){const cl=['#FFD400','#ff9f1c','#2ecc71','#38bdf8','#b388ff','#ff7eb6','#7be0c3','#f4e04d','#ffb067'];
+ return`<h2>🔢 جدول ضرب</h2><p class="m">روی هر خانه بزن تا راهنمای تصویری ببینی</p><div class="card"><div class="tb">${[1,2,3,4,5,6,7,8,9].map(a=>[1,2,3,4,5,6,7,8,9].map(b=>`<button style="background:${cl[a-1]}" onclick="tbl(${a},${b})">${fa(a*b)}</button>`).join('')).join('')}</div></div>`}
+function tbl(a,b){modal(`<h3 dir="ltr" style="text-align:center;font-size:30px">${fa(a)} × ${fa(b)} = ${fa(a*b)}</h3>${hint(a,b)}<button class="btn y w" onclick="closeM()">فهمیدم</button>`)}
+
+/* ===== پیام‌رسانی ===== */
+function chat(){const t=T(),cs=Object.values(S.users).filter(u=>u.role===(t?'s':'t'));
+ if(S.cw&&U(S.cw).id){const u=U(S.cw);DB.set('reads/'+S.me+'/'+pk(S.cw),now());
+  return`<div class="card" style="padding:8px"><div class="row" id="chead"><button class="btn sm" onclick="S.cw=null;draw()">→</button>${av(u,40)}<div class="sp"><b>${nm(u)}</b></div><span id="cst">${st(u)}</span></div></div>
+  <div class="card"><div class="msgs" id="msgs"></div><div class="row"><input class="sp" id="mi" placeholder="پیام بنویس..." onkeydown="if(event.key=='Enter')sendMsg()"><button class="btn y" onclick="sendMsg()">ارسال</button></div></div>`}
+ return`<h2>💬 پیام‌ها</h2>${cs.map(u=>{const p=pk(u.id),ms=arr(S.chats[p]),l=ms[ms.length-1],n=unread(p);return`<div class="card row" onclick="go('chat',{w:'${u.id}'})">${av(u,48)}<div class="sp"><b>${nm(u)}</b> ${dot(u)}<div class="m">${l?esc(l.t).slice(0,40):'شروع گفتگو'}</div></div>${n?`<span class="bd" style="position:static">${fa(n)}</span>`:''}</div>`}).join('')||'<p class="m">مخاطبی وجود ندارد.</p>'}`}
+function chatLive(){if(!S.cw){const m=$('#main');if(m&&!$('#msgs'))draw();return}const box=$('#msgs');if(!box)return;const p=pk(S.cw),ms=arr(S.chats[p]).sort((a,b)=>a.ts-b.ts),near=box.scrollHeight-box.scrollTop-box.clientHeight<80||!box.children.length;
+ box.innerHTML=ms.map(m=>`<div class="msg ${m.f===S.me?'me':''}">${esc(m.t)}<small>${new Date(m.ts).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</small></div>`).join('')||'<p class="m" style="text-align:center">اولین پیام را بفرست 👋</p>';
+ if(near)box.scrollTop=box.scrollHeight;$('#cst').innerHTML=st(U(S.cw));if(unread(p))DB.set('reads/'+S.me+'/'+p,now())}
+function sendMsg(){const i=$('#mi'),t=i.value.trim();if(!t||!S.cw)return;DB.push('chats/'+pk(S.cw),{f:S.me,t,ts:now()});i.value='';i.focus()}
+
+/* ===== پروفایل ===== */
+function profile(){const u=ME(),ex=myExams(S.me).filter(e=>e.st==='d'),a=avg(S.me);
+ return`<div class="card y" style="text-align:center">${av(u,96)}<h2 style="margin:8px 0 2px">${nm(u)}</h2><div class="m">${T()?'👩‍🏫 معلم':'🎒 دانش‌آموز پایه سوم'}</div>
+ <button class="btn sm" style="margin:10px 0" onclick="pick(d=>DB.set('users/'+S.me+'/photo',d))">📷 تغییر تصویر</button>
+ ${T()?'':`<div class="row" style="justify-content:center"><span class="tag or">سطح ${fa(lvl(u))}</span><span class="tag">${fa(u.xp||0)} امتیاز</span><span class="tag ok">میانگین ${a==null?'—':fa(a)+'٪'}</span></div>`}</div>
+ ${T()?'':`<h3>📊 نتایج آزمون‌ها</h3>${examList(ex)}`}<button class="btn r w" onclick="logout()">خروج از حساب</button>`}
+
+/* ===== راه‌اندازی ===== */
+(async()=>{await initDB();const id=localStorage.getItem('mul_me');if(id&&await DB.get('users/'+id))start(id);else authView()})();
+</script></body></html>
